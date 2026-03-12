@@ -1,0 +1,21 @@
+[package]
+name = "reapi-downloader"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tonic = { version = "0.10", features = ["tls", "tls-roots"] }
+prost = "0.12"
+prost-types = "0.12"
+tokio = { version = "1.0", features = ["macros", "rt-multi-thread"] }
+clap = { version = "4.4", features = ["derive"] }
+anyhow = "1.0" # For easy error handling
+tokio-stream = "0.1.17"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+rustls = { version = "0.23", features = ["ring"] }
+hyper-rustls = { version = "0.27", features = ["http2"] }
+hyper-util = "0.1"
+
+[build-dependencies]
+tonic-build = "0.10"
