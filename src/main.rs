@@ -129,6 +129,8 @@ async fn main() -> Result<()> {
         .concurrency_limit(256) // Max concurrent requests the client allows
         .initial_stream_window_size(65535 * 32)
         .initial_connection_window_size(65535 * 32)
+        .http2_keep_alive_interval(Duration::from_secs(60))
+        .keep_alive_while_idle(true)
         .connect()
         .await
         .context("Failed to connect to gRPC endpoint")?;
